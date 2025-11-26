@@ -1,0 +1,138 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            Int   @id @default(autoincrement())
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  deletedAt     DateTime?
+
+  isDeleted    Boolean?    @default(false)
+
+  email         String?
+  password      String
+  name          String 
+  phoneNumber   String   @unique
+  profileImageId  Int?
+
+  keepMeSignedIn  Boolean?  @default(false)
+
+  isConnected  Boolean  @default(false)
+
+  rooms         UserRoom[]
+
+  contacts             Contact[] @relation("contacts")
+  assignedToContacts   Contact[] @relation("assigned_to_contact") 
+
+  groupChats     Room[]
+  // addedToContact Contact[] @relation("addedToContact")
+}
+
+model Contact {
+  id              Int  @id @default(autoincrement())
+
+  creatorUserId    Int
+  creatorUser      User  @relation("contacts", fields: [creatorUserId], references: [id])
+
+  userId        Int
+  user          User     @relation("assigned_to_contact", fields: [userId], references: [id])
+
+
+  name          String
+  // userRooms     UserRoom[]
+
+  @@unique([creatorUserId, userId])
+}
+
+enum RoomType {
+  Public 
+  Private
+}
+
+model Room {
+  id            Int       @id @default(autoincrement())
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  deletedAt     DateTime?
+
+  isDeleted     Boolean?   @default(false)
+
+  groupName      String?
+
+  ownerGroupUserId  Int?
+  ownerGroupUser    User?  @relation(fields: [ownerGroupUserId], references: [id])
+
+  groupAdmins       Int[]
+
+  type          RoomType
+  userRooms     UserRoom[]
+}
+
+model UserRoom {
+  roomId_userId String   @id
+
+  roomId        Int?
+  room          Room?  @relation(references: [id], fields: [roomId])
+
+  userId        Int
+  user          User  @relation(references: [id], fields: [userId])
+
+  // contactId     Int?
+  // contact       Contact? @relation(fields: [contactId], references: [id])
+
+  messages      ChatMessage[]
+}
+
+model ChatMessage {
+  id            Int   @id @default(autoincrement())
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  deletedAt     DateTime?
+
+  userRoomId   String
+  userRoom     UserRoom     @relation(fields: [userRoomId], references: [roomId_userId])
+
+  message        String?
+  mediaFilesIds  Int[]
+
+  tag           String      @default("")
+  isVoiceMessage Boolean    @default(false)
+
+  senderId    Int
+  receiverId  Int
+}
+
+enum MediaFileModelType {
+  UserImage
+  MessageMediaFile
+}
+
+model MediaFile {
+  id               Int                @id @default(autoincrement())
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+
+  path             String
+  modelId          Int?
+  fileName         String
+  order            Int                @default(0)
+  originalFileName String
+  fileType         String
+  type             MediaFileModelType
+  // width            Int?
+  // height           Int?
+
+  userId          Int
+}

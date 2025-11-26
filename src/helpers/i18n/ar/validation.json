@@ -1,0 +1,38 @@
+{
+  "isDefined": "{property} يجب أن يكون معرف",
+  "isIn": "قيم {property} غير مقبولة: {value}",
+  "isEnum": "تعداد {property} غير مقبول: {value}",
+  "isEmail": "صيغة البريد الالكتروتي غير صحيحة",
+  "isUrl": "رابط {property} غير مقبول: {value}",
+  "isAlpha": "قيمة {propery} يجب ألا تحوي على رموز أو رقم فقط أحرف",
+  "isIBAN": "Iban غير مقبول",
+
+  "isNumber": "نوع البيانات الخاص بـ {property} يفترض أن يكون رقم",
+  "min": "{property} التي تحوي القيمة: {value} يفترض أن تكون أعلى من أو مساوية لـ {expectedValue}",
+  "max": "{property} التي تحوي القيمة: {value} يفترض أن تكون أقل من أو مساوية لـ {expectedValue}",
+  "isPositive": "{property} يفترض أن يكون قيمة عددية موجبة",
+
+  "isString": "نوع البيانات الخاص بـ {property} يفترض أن يكون نص",
+  "isNotEmpty": "{property} لا ينبغي أن يكون فارغ",
+  "minLength": " عدد محارف {property} يفترض أن يكون أعلى من أو مساوية لـ {expectedValue}",
+  "maxLength": "عدد محارف {property} يفترض أن يكون أقل من أو مساوية لـ {expectedValue}",
+
+  "isDate": "نوع البيانات الخاص بـ {property} يفترض أن يكون تاريخ",
+  "minDate": "القيمة لدى {property} يفترض أن يكون أعلى من أو مساويا لـ {expectedValue}",
+  "maxDate": "القيمة لدى {property} يفترض أن يكون أقل من أو مساويا لـ {expectedValue}",
+
+  "isObject": "نوع البيانات الخاص بـ {property} يفترض أن يكون object",
+  "isNotEmptyObject": "{property} لا ينبغي أن يكون Object فارغ",
+
+  "isBoolean": "نوع البيانات الخاص بـ {property} يفترض أن يكون boolean",
+
+  "isArray": "نوع البيانات الخاص بـ {property} يفترض أن يكون مصفوفة",
+  "array_isNumber": "نوع البيانات الخاص بكل عنصر ضمن {property} يفترض أن يكون رقم",
+  "array_isString": "نوع البيانات الخاص بكل عنصر ضمن {property} يفترض أن يكون نص",
+  "array_isDate": "نوع البيانات الخاص بكل عنصر ضمن {property} يفترض أن يكون تاريخ",
+  "array_isBoolean": "نوع البيانات الخاص بكل عنصر ضمن {property} يفترض أن يكون boolean",
+  "array_isObject": "نوع البيانات الخاص بكل عنصر ضمن {property} يفترض أن يكون object",
+  "arrayNotEmpty": "{property} لا ينبغي أن يكون مصفوفة فارغة",
+  "isRef": "{sameText}",
+  "isPrismaModel": "{sameText}"
+}

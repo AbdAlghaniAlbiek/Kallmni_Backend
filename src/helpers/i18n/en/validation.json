@@ -1,0 +1,38 @@
+{
+  "isDefined": "{property} must be defined",
+  "isIn": "Invalid {property} values: {value}",
+  "isEnum": "Invalid {property}'s enum: {value}",
+  "isEmail": "Invalid email formula",
+  "isUrl": "Invalid {property} url: {value}",
+  "isAlpha": "{property}'s value must not contain symbols or numbers only letters",
+  "isIBAN": "Invalid Iban",
+
+  "isNumber": "{property}'s data type needs to be number",
+  "min": "{property} with value: \"{value}\" needs to be higher than or equals to {expectedValue}",
+  "max": "{property} with value: \"{value}\" needs to be less than or equals to {expectedValue}",
+  "isPositive": "{property} needs to be a positive number",
+
+  "isString": "{property}'s data type needs to be string",
+  "isNotEmpty": "{property} can't be empty",
+  "minLength": "{property}'s characters count needs to be higher than or equals to {expectedValue}",
+  "maxLength": "{property}'s characters count needs to be less than or equals to {expectedValue}",
+
+  "isDate": "{property}'s data type needs to be date",
+  "minDate": "{property}'s value need to be higher than or equals to {expectedValue}",
+  "maxDate": "{property}'s value need to be less than or equals to {expectedValue}",
+
+  "isObject": "{property}'s data type needs to be object",
+  "isNotEmptyObject": "{property} can't be empty object",
+
+  "isBoolean": "{property}'s data type needs to be boolean",
+
+  "isArray": "{property}'s data type needs to be ARRAY",
+  "array_isNumber": "Each item's data type inside {property} needs to be number",
+  "array_isString": "Each item's data type inside {property} needs to be string",
+  "array_isDate": "Each item's data type inside {property} needs to be date",
+  "array_isBoolean": "Each item's data type inside {property} needs to be boolean",
+  "array_isObject": "Each item's data type inside {property} needs to be object",
+  "arrayNotEmpty": "{property} can't be empty array",
+  "isRef": "{sameText}",
+  "isPrismaModel": "{sameText}"
+}
